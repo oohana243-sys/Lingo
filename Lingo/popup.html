@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Lingo</title>
+<style>
+*{box-sizing:border-box}body{color-scheme:light dark;--bg:#f5f6fa;--fg:#182444;--card:white;--muted:#566682;--edge:#dbe1eb;--accent:#2757cc;background:var(--bg);color:var(--fg);margin:auto;width:370px;padding:17px;font:14px/1.55 "Microsoft Yahei",sans-serif}
+@media(prefers-color-scheme:dark){body{--bg:#101827;--fg:#eef5ff;--card:#1b263a;--edge:#33435e;--muted:#b3c4db;--accent:#92b9ff}}
+header,nav,.row{display:flex;align-items:center;gap:7px}header{font-size:21px;font-weight:bold}header span{margin-left:auto;font-size:12px;color:var(--muted)}img{width:31px}nav{margin:15px 0}button,input{font:inherit;background:var(--card);color:inherit;border:1px solid var(--edge);border-radius:9px;padding:8px;cursor:pointer;flex:1}input{cursor:text;width:100%;margin:10px 0}button:hover,button.on{border-color:var(--accent);color:var(--accent)}button.on{box-shadow:inset 0 -2px var(--accent)}button.go{background:#2757cc;color:white;border-color:transparent}article{background:var(--card);padding:14px;border:1px solid var(--edge);border-radius:15px;margin-bottom:10px;overflow-wrap:anywhere}p,small{color:var(--muted);font-size:13px}p{margin:7px 0 12px}a,#status{color:var(--accent)}kbd{float:right;color:var(--accent)}hr{border:0;border-top:1px solid var(--edge);margin:10px 0}#status{margin-bottom:6px}summary{cursor:pointer;font-weight:bold}h3{margin:0 0 6px}
+.actions button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:6px;width:100%;border:0;border-radius:6px;padding:7px 4px;background:none}
+.actions button:hover,.actions button:focus-visible{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.actions kbd{white-space:nowrap;font-size:12px}button:disabled{opacity:.48;cursor:not-allowed}
+body{width:388px;padding:14px 16px}
+nav{margin:12px 0}nav button{padding:7px 3px}
+.actions button{padding:6px 3px}
+.actions kbd,.binding{font:600 12px/1.4 system-ui,sans-serif;color:var(--accent)}
+.actions kbd{padding:3px 8px;border-radius:6px;background:var(--bg)}
+.binding{flex:0 0 132px;padding:6px 4px}
+.binding.recording{background:var(--accent);color:var(--card)}
+.bind-row{display:flex;align-items:center;gap:6px;padding:4px 0}
+.bind-row span{flex:1}
+.unbind{flex:0 0 32px;padding:4px;color:var(--muted)}
+#bind-msg{display:block;min-height:24px;margin:6px 0;color:var(--accent);font-size:13px}
+#bind-msg.bad{color:#c5492b}
+.flag{display:flex;gap:8px;align-items:center;padding:5px 0;cursor:pointer}
+.flag input{flex:none;width:17px;height:17px;margin:0;accent-color:var(--accent);cursor:pointer}
+#defaults{font-size:12px;border:0;color:var(--accent);flex:none;padding:3px}
+.between{justify-content:space-between}
+@media(prefers-color-scheme:dark){#bind-msg.bad{color:#ffb693}}
+#probe{flex:none;color:var(--accent);padding:5px 10px;font-size:13px}
+#connection{font-size:13px;color:var(--muted)}
+#connection.warn{color:#c5492b}
+#health{border-top:1px solid var(--edge);padding-top:9px;margin-top:7px}
+header small{font-weight:400;font-size:12px}
+#modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#modes button{font-size:13px;padding:9px 2px;white-space:nowrap}
+#modes button.on{background:#2757cc;color:white;border-color:transparent;box-shadow:none}
+#modeHint{margin:9px 0 0;color:var(--fg)}
+#host{margin-bottom:10px}
+</style>
+<header><img src="logo.png">Lingo<small>1.2.1</small><span id="state"></span></header>
+<nav><button>读帖子</button><button>生词本</button><button>设置</button><button>快捷键</button></nav>
+<div id="status" role="status"></div>
+<section>
+<article><h3 id="host"></h3>
+<div class="row" id="modes" role="group" aria-label="此网站的阅读模式"><button data-m="both">双语</button><button data-m="full" title="正文双语，菜单同行，悬停按钮看中文">全网页</button><button data-m="blur">模糊中文</button><button data-m="off">仅英文</button></div>
+<p id="modeHint"></p>
+<p>按网站记忆。正文和全网页模式下未命中本地词典的界面文字可能发送至 DeepSeek，按量计费。私密页面请选「仅英文」。</p>
+<b id="count"></b>
+<div id="health" class="row between"><span id="connection" role="status">正在检查网页…</span><button id="probe">测试浮窗</button></div>
+</article>
+<article class="actions"><b>点击操作，或回到网页按快捷键</b>
+<p>先在网页中选中英文，或在输入框写好草稿。结果显示在网页右下角。</p>
+<button data-action="t">翻译选中的英文<kbd></kbd></button>
+<button data-action="a">选中英文看解析<kbd></kbd></button>
+<button data-action="e">中文转英文搜索词<kbd></kbd></button>
+<button data-action="w">中文写英文回复<kbd></kbd></button>
+<button data-action="r">检查英文草稿<kbd></kbd></button>
+<button data-action="s">选中英文并收藏<kbd></kbd></button>
+<button data-action="q">切换双语 / 仅英文<kbd></kbd></button>
+<hr><small>选中英文后可以直接点浮动工具栏，或右键选择 Lingo。按住 Alt 悬停查词。</small>
+</article><small>操作会将选文及上下文或输入框中的草稿发送至 DeepSeek，按量计费。不会自动发帖。</small>
+</section>
+<section hidden><article><h3 id="total"></h3><small>先回忆意思，再点开答案。标记掌握后停止高亮。</small></article><div id="cards"></div></section>
+<section hidden><article><h3>连接 DeepSeek</h3><small>模型 deepseek-flash · 按量计费</small>
+<input type="password" placeholder="粘贴 API Key" autocomplete="off" id="key"><div class="row"><button id="save" class="go">验证并保存</button><button id="forget">移除密钥</button></div>
+<p>验证会翻译一次 Hello。密钥保存在本机浏览器扩展存储中，未额外加密。只连接 DeepSeek 官方接口。</p><a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">获取 API Key ↗</a></article>
+<article><b>本地数据</b><p>缓存译文，收藏时保存选文、例句和来源网址。网页可读取插入页面的译文。</p><div class="row"><button id="clear">清空翻译缓存</button><button id="reset">关闭全部自动翻译</button></div></article></section>
+<section hidden>
+<article><div class="row between"><b>网页快捷键</b><button id="defaults">恢复默认</button></div>
+<p>点击右侧组合键，再按新组合。支持 Alt、Alt + Shift 或 Ctrl + Shift 搭配字母或数字。</p>
+<div id="bindings"></div>
+<div id="bind-msg" role="status">修改自动保存。× 取消绑定，Esc 取消录入。</div>
+<small>会提醒重复和已知冲突。若系统拦截按键，插件可能收不到，请换用其他组合或鼠标。</small>
+</article>
+<article><b>网页工具栏</b>
+<label class="flag"><input type="checkbox" id="showSelection">选中英文时显示翻译、解析、收藏</label>
+<label class="flag"><input type="checkbox" id="showField">输入草稿时显示回复、搜索、纠错</label>
+<small>工具栏出现不会发起请求。点击操作后使用 DeepSeek，可能产生费用。</small>
+</article>
+</section>
+<script src="shortcuts.js"></script><script src="bindings.js"></script><script src="popup.js"></script></html>
+

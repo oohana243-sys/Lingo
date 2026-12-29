@@ -1,0 +1,10 @@
+{
+ "manifest_version":3,"name":"Lingo · 读英文论坛","version":"1.2.1",
+ "description":"双语阅读、全网页翻译、按钮悬浮释义、论坛写作和本地生词本。使用自己的 DeepSeek 密钥。",
+ "permissions":["storage","activeTab","contextMenus"],
+ "host_permissions":["https://api.deepseek.com/*"],
+ "background":{"service_worker":"worker.js"},
+ "action":{"default_popup":"popup.html"},
+ "icons":{"128":"logo.png"},
+ "content_scripts":[{"matches":["https://*/*","http://*/*"],"js":["shortcuts.js","interface.js","reader.js"],"run_at":"document_idle"}]
+}
